@@ -13,16 +13,24 @@
     .eyebrow { margin:0 0 1.5rem; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
     h1 { margin:0; color:var(--accent); font:500 clamp(2.3rem,6vw,5rem)/.96 Georgia,serif; letter-spacing:-.045em; }
     .subtitle { max-width:720px; margin:1.875rem 0 0; color:var(--muted); font-size:clamp(1.05rem,2.2vw,1.35rem); line-height:1.55; }
-    .status { display:inline-flex; align-items:center; gap:.625rem; margin-top:2.75rem; padding-top:1.375rem; border-top:1px solid var(--line); color:var(--muted); font-size:.92rem; }
-    .dot { width:.5rem; height:.5rem; border-radius:50%; background:var(--accent); box-shadow:0 0 0 5px #4e6b581c; }
+    .authors { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin:2rem 0 0; font-size:1.05rem; }
+    .authors a { color:var(--ink); text-decoration-color:#4e6b5866; text-underline-offset:.22em; }
+    .authors a:hover { color:var(--accent); }
+    .affiliations { margin:.85rem 0 0; color:var(--muted); font-size:.92rem; }
+    .venue { display:inline-block; margin-top:2.75rem; padding-top:1.375rem; border-top:1px solid var(--line); color:var(--accent); font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
   </style>
 </head>
 <body>
   <main>
-    <p class="eyebrow">Research project</p>
+    <p class="eyebrow">NeurIPS 2026</p>
     <h1>HIST3R</h1>
     <p class="subtitle">Decomposing and Rectifying State Updates with History for Streaming 3D Reconstruction</p>
-    <div class="status"><span class="dot" aria-hidden="true"></span>Project page coming soon.</div>
+    <div class="authors">
+      <a href="https://kennethyangg.github.io/">Kenneth Yang<sup>1</sup></a>
+      <a href="http://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang<sup>1,2</sup></a>
+    </div>
+    <p class="affiliations"><sup>1</sup> National Taiwan University &nbsp;&nbsp; <sup>2</sup> NVIDIA</p>
+    <div class="venue">Project page coming soon</div>
   </main>
 </body>
 </html>
