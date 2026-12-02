@@ -3,34 +3,244 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Project page for HIST3R: Decomposing and Rectifying State Updates with History for Streaming 3D Reconstruction.">
-  <title>HIST3R | Streaming 3D Reconstruction</title>
-  <style>
-    :root { --ink:#17212b; --muted:#65717d; --accent:#4e6b58; --paper:#f7f6f1; --line:#d9d9d2; }
-    * { box-sizing:border-box; }
-    body { min-height:100vh; margin:0; display:grid; place-items:center; padding:2rem 1.25rem; color:var(--ink); background:radial-gradient(circle at 15% 15%,#4e6b581a,transparent 30%),var(--paper); font-family:Inter,system-ui,sans-serif; }
-    main { width:min(900px,100%); padding:clamp(2.25rem,7vw,4.75rem); border:1px solid var(--line); background:#ffffffb8; box-shadow:0 24px 70px #17212b14; }
-    .eyebrow { margin:0 0 1.5rem; color:var(--accent); font-size:.78rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
-    h1 { margin:0; color:var(--accent); font:500 clamp(2.3rem,6vw,5rem)/.96 Georgia,serif; letter-spacing:-.045em; }
-    .subtitle { max-width:720px; margin:1.875rem 0 0; color:var(--muted); font-size:clamp(1.05rem,2.2vw,1.35rem); line-height:1.55; }
-    .authors { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; margin:2rem 0 0; font-size:1.05rem; }
-    .authors a { color:var(--ink); text-decoration-color:#4e6b5866; text-underline-offset:.22em; }
-    .authors a:hover { color:var(--accent); }
-    .affiliations { margin:.85rem 0 0; color:var(--muted); font-size:.92rem; }
-    .venue { display:inline-block; margin-top:2.75rem; padding-top:1.375rem; border-top:1px solid var(--line); color:var(--accent); font-size:.82rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
-  </style>
+  <title>HIST3R · Streaming 3D Reconstruction</title>
+  <meta name="description" content="HIST3R: Decomposing and Rectifying State Updates with History for Streaming 3D Reconstruction. Training-free, same memory and speed as CUT3R. NeurIPS 2026.">
+  <meta property="og:title" content="HIST3R: Decomposing and Rectifying State Updates with History for Streaming 3D Reconstruction">
+  <meta property="og:description" content="Training-free history-based rectification of recurrent state updates. NeurIPS 2026.">
+  <meta property="og:image" content="static/images/teaser_decomposition.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="static/css/site.css">
 </head>
 <body>
-  <main>
+
+<header class="hero">
+  <div class="wrap narrow center">
     <p class="eyebrow">NeurIPS 2026</p>
-    <h1>HIST3R</h1>
-    <p class="subtitle">Decomposing and Rectifying State Updates with History for Streaming 3D Reconstruction</p>
+    <h1 class="title"><span class="brand">HIST3R</span></h1>
+    <p class="subtitle">Decomposing and Rectifying State Updates with History<br class="hide-sm"> for Streaming 3D Reconstruction</p>
     <div class="authors">
       <a href="https://kennethyangg.github.io/">Kenneth Yang<sup>1</sup></a>
       <a href="http://vllab.ee.ntu.edu.tw/ycwang.html">Yu-Chiang Frank Wang<sup>1,2</sup></a>
     </div>
-    <p class="affiliations"><sup>1</sup> National Taiwan University &nbsp;&nbsp; <sup>2</sup> NVIDIA</p>
-    <div class="venue">Project page coming soon</div>
-  </main>
+    <p class="affil"><sup>1</sup>National Taiwan University &nbsp;·&nbsp; <sup>2</sup>NVIDIA</p>
+    <nav class="buttons">
+      <a class="btn" href="https://arxiv.org/pdf/2611.12011"><svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Paper</a>
+      <a class="btn" href="https://arxiv.org/abs/2611.12011"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>arXiv</a>
+      <a class="btn" href="https://github.com/kennethyangg/HIST3R"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>Code</a>
+      <a class="btn" href="#video"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Video</a>
+      <a class="btn ghost" href="#bibtex">BibTeX</a>
+    </nav>
+  </div>
+
+  <div class="wrap wide">
+    <figure class="hero-media">
+      <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="static/videos/compare/scannet_scene0736_00/render_pair.jpg">
+        <source src="static/videos/compare/scannet_scene0736_00/render_pair.mp4" type="video/mp4">
+      </video>
+      <figcaption>
+        Streaming reconstruction of a 1000-frame ScanNet sequence. Both methods use the same CUT3R weights;
+        HIST3R only changes <em>how the recurrent state is updated</em> — no training, same memory and speed.
+      </figcaption>
+    </figure>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="tldr">
+  <div class="wrap narrow">
+    <div class="tldr">
+      <span class="tag">TL;DR</span>
+      <p>
+        Recurrent 3D reconstructors such as CUT3R write every frame into a compact state, so one bad update can derail
+        everything that follows. We split each update into a <b class="c-dir">direction</b> (geometric intent) and a
+        <b class="c-mag">magnitude</b> (update gain). Prior fixes only shrink the magnitude; <b class="brand">HIST3R</b>
+        also <b>rectifies the direction</b> using recent history — training-free, at CUT3R's memory and speed.
+      </p>
+    </div>
+    <div class="stats">
+      <div><b>−24%</b><span>ATE on ScanNet<br>(1000 frames)</span></div>
+      <div><b>−34%</b><span>ATE on TUM-Dynamics<br>(1000 frames)</span></div>
+      <div><b>−57%</b><span>median reconstruction<br>accuracy error, 7-Scenes</span></div>
+      <div><b>0</b><span>extra training ·<br>same memory &amp; FPS</span></div>
+    </div>
+    <p class="footnote">Relative to the strongest competing method (pose) or the strongest CUT3R-based variant (reconstruction), as reported in the paper.</p>
+  </div>
+</section>
+
+<section class="section" id="video">
+  <div class="wrap mid">
+    <h2>Overview video</h2>
+    <div class="video-frame">
+      <video controls playsinline preload="metadata" poster="static/videos/overview.jpg">
+        <source src="static/videos/overview.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="showcase">
+  <div class="wrap wide">
+    <h2>Long-sequence showcase</h2>
+    <p class="lead">HIST3R reconstructs the scene online as frames arrive. Left: input stream. Right: accumulated point cloud,
+      current camera (red) and estimated trajectory (blue) against ground truth (gray).</p>
+    <div class="pair-player" id="sc-player">
+      <div class="cell src"><video id="sc-src" autoplay muted loop playsinline preload="metadata"></video><span class="chip">input</span></div>
+      <div class="cell out"><video id="sc-out" autoplay muted loop playsinline preload="metadata"></video><span class="chip blue">HIST3R reconstruction</span></div>
+    </div>
+    <div class="thumbs" id="sc-thumbs"></div>
+  </div>
+</section>
+
+<section class="section" id="abstract">
+  <div class="wrap narrow">
+    <h2>Abstract</h2>
+    <p class="abstract">
+      Streaming 3D reconstruction with recurrent states enables long-video scene understanding under bounded memory, but turns
+      reconstruction into a state-evolution problem: each incoming frame updates a compact scene memory on which all subsequent
+      predictions depend, so unreliable updates overwrite historical context and accumulate into long-horizon geometric drift.
+      We analyze CUT3R-style recurrent updates through a direction–magnitude decomposition, in which the magnitude sets the update
+      gain, i.e., how strongly an observation is written into the state, and the direction encodes the geometric intent, i.e., where
+      the update drives the state. This decomposition provides a unified view of CUT3R and its variants, revealing that existing
+      training-free extensions perform magnitude-only control: they can attenuate an unreliable update but cannot correct its
+      direction. We propose HIST3R, a training-free framework built on CUT3R that controls both components using history. HIST3R
+      rectifies the update direction using locally consistent historical states, and modulates the update magnitude according to
+      the visual discrepancy between the current observation and its history, suppressing redundant updates while preserving
+      complementary evidence. Across camera pose estimation, 3D reconstruction, and video depth estimation, HIST3R consistently
+      improves long-horizon performance while retaining the memory footprint and inference speed of CUT3R. With 1000 input frames,
+      it reduces ATE by 23.87% on ScanNet and 33.65% on TUM-Dynamics relative to the strongest competing method; with 500 frames,
+      it improves median reconstruction accuracy over the strongest CUT3R-based variant by 56.52% on 7-Scenes and 33.96% on NRGBD.
+    </p>
+  </div>
+</section>
+
+<section class="section alt" id="method">
+  <div class="wrap mid">
+    <h2>A direction–magnitude view of state updates</h2>
+    <p class="lead">Every recurrent update <span class="m">Δ<sub>t</sub> = S̃<sub>t</sub> − S<sub>t−1</sub></span> factors into a
+      <b class="c-mag">magnitude</b> <span class="m">m̃<sub>t</sub> = ‖Δ<sub>t</sub>‖</span>, how strongly the frame is written in, and a
+      <b class="c-dir">direction</b> <span class="m">d̃<sub>t</sub></span>, where it drives the state.</p>
+    <figure class="figure">
+      <img src="static/images/teaser_decomposition.webp" alt="Direction–magnitude view of CUT3R, TTT3R and HIST3R updates" loading="lazy">
+      <figcaption>CUT3R commits the candidate update as is. Magnitude-only variants (TTT3R, TTSA3R) rescale its gain but keep its
+        direction. HIST3R controls both: it rectifies the direction and modulates the magnitude.</figcaption>
+    </figure>
+
+    <div class="cards three">
+      <article class="card">
+        <span class="step">1</span>
+        <h3>History-proposed endpoint</h3>
+        <p>A sliding buffer keeps the last <i>k</i> states. Each state token re-expresses its candidate through nearby history,
+          weighted by cosine affinity:</p>
+        <p class="eq">S̃<sub>t,hist</sub> = Σ<sub>τ</sub> w<sub>τ</sub> S<sub>τ</sub>, &nbsp; w<sub>τ</sub> ∝ exp cos(S̃<sub>t</sub>, S<sub>τ</sub>)</p>
+      </article>
+      <article class="card">
+        <span class="step">2</span>
+        <h3>Alignment-gated direction</h3>
+        <p>History guides the update only when it agrees with the candidate. The blended endpoint defines the rectified direction:</p>
+        <p class="eq">R<sub>t</sub> = (1−α) S̃<sub>t</sub> + α S̃<sub>t,hist</sub> &nbsp;→&nbsp; d̂<sub>t</sub></p>
+      </article>
+      <article class="card">
+        <span class="step">3</span>
+        <h3>Discrepancy-modulated gain</h3>
+        <p>Per-token visual summaries measure how much new evidence the frame brings. Redundant views write softly; novel views write strongly:</p>
+        <p class="eq">m̂<sub>t</sub> = β(r<sub>t</sub>) · m̃<sub>t</sub>, &nbsp; S<sub>t</sub> = S<sub>t−1</sub> + m̂<sub>t</sub> d̂<sub>t</sub></p>
+      </article>
+    </div>
+
+    <figure class="figure">
+      <img src="static/images/method_overview.webp" alt="HIST3R method overview" loading="lazy">
+      <figcaption>Overview of HIST3R. A history buffer of past states and visual summaries rectifies the update direction and
+        modulates the update magnitude; both are combined into the final recurrent state update.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="comparison">
+  <div class="wrap wide">
+    <h2>Qualitative comparison</h2>
+    <p class="lead">All methods share the CUT3R backbone and are rendered from the same virtual camera after Sim(3) alignment to ground
+      truth. The bars track trajectory error (ATE RMSE) as the sequence unfolds.</p>
+    <div class="controls">
+      <div class="seg" id="cmp-scene"></div>
+      <div class="seg" id="cmp-layout">
+        <button data-v="pair" class="on">vs. CUT3R</button>
+        <button data-v="grid4">All methods</button>
+      </div>
+      <div class="seg" id="cmp-kind">
+        <button data-v="render" class="on">Fly-through</button>
+        <button data-v="orbit">Orbit</button>
+      </div>
+    </div>
+    <div class="video-frame flat">
+      <video id="cmp-video" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="ate-table" id="cmp-table"></div>
+  </div>
+</section>
+
+<section class="section alt" id="wild">
+  <div class="wrap wide">
+    <h2>In the wild: a 1.1k-frame drive</h2>
+    <p class="lead">KITTI Odometry sequence 07 (≈700 m, a closed loop) streamed through HIST3R with a state reset every 50 frames;
+      chunks are chained through the reset frame's pose. Top: input. Bottom: online reconstruction and the final map.</p>
+    <div class="trio">
+      <div class="cell strip"><video autoplay muted loop playsinline preload="metadata" src="static/videos/kitti_07/source.mp4"></video><span class="chip">input · 2× speed</span></div>
+      <div class="cell"><video autoplay muted loop playsinline preload="metadata" src="static/videos/kitti_07/render_hist3r.mp4"></video><span class="chip blue">online</span></div>
+      <div class="cell"><video autoplay muted loop playsinline preload="metadata" src="static/videos/kitti_07/orbit_hist3r.mp4"></video><span class="chip blue">final map</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="results">
+  <div class="wrap mid">
+    <h2>Results across sequence lengths</h2>
+    <p class="lead">Error as a function of the number of input frames. Hover to read values; click a legend entry to toggle a method.</p>
+    <div class="controls">
+      <div class="seg" id="chart-tabs">
+        <button data-v="ate_scannet" class="on">Pose · ScanNet</button>
+        <button data-v="ate_tum">Pose · TUM-D</button>
+        <button data-v="depth_bonn">Depth · Bonn</button>
+        <button data-v="depth_kitti">Depth · KITTI</button>
+        <button data-v="mem">Memory</button>
+        <button data-v="fps">Speed</button>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-legend" id="chart-legend"></div>
+      <div class="chart" id="chart"></div>
+      <p class="chart-note" id="chart-note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="bibtex">
+  <div class="wrap narrow">
+    <h2>BibTeX</h2>
+    <div class="bib">
+      <button class="copy" id="copy-bib" type="button">Copy</button>
+<pre id="bib-text">@inproceedings{yang2026hist3r,
+  title     = {{HIST3R}: Decomposing and Rectifying State Updates with History for Streaming {3D} Reconstruction},
+  author    = {Yang, Kenneth and Wang, Yu-Chiang Frank},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap narrow center">
+    <p>HIST3R is built on <a href="https://github.com/CUT3R/CUT3R">CUT3R</a>. Page layout inspired by academic project pages such as
+      <a href="https://nerfies.github.io">Nerfies</a>.</p>
+  </div>
+</footer>
+
+<script src="static/js/site.js"></script>
 </body>
 </html>
